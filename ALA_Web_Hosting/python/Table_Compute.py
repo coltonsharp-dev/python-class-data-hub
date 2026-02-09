@@ -214,8 +214,20 @@ if require_done(Q9_DONE, "Q9", "See exemplar variables"):
 
 # ============================================================
 # EXPORT — results.json for the local website
+# Canonical path: site/output_goog_nflx_week05/results.json
+# Uses atomic write to prevent partial/empty JSON reads
 # ============================================================
 
+def atomic_json_write(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp_path = path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp_path, path)  # atomic on Windows
+
+# Build results payload (unchanged)
 results = {
     "datasets": {
         "GOOG": {
@@ -252,39 +264,26 @@ results = {
     },
 }
 
-os.makedirs("output", exist_ok=True)
-with open("output/results.json", "w", encoding="utf-8") as f:
-    json.dump(results, f, indent=2)
+# Resolve paths relative to THIS file so it works regardless of run location
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SITE_DIR = os.path.join(BASE_DIR, "site")
 
-print("\nExported: output/results.json")
+# Canonical output the website should fetch
+canonical_out = os.path.join(SITE_DIR, "output_goog_nflx_week05", "results.json")
 
+# Optional: a convenient copy at site/results.json (keep if your site reads this)
+secondary_out = os.path.join(SITE_DIR, "results.json")
 
+# Optional: teacher/debug copy at output/results.json (keep if you want)
+debug_out = os.path.join(BASE_DIR, "output", "results.json")
 
-import json
-import os
+# Write (canonical first)
+atomic_json_write(canonical_out, results)
+print("WROTE:", canonical_out)
 
-output_path = os.path.join("site", "results.json")
+# Optional copies (uncomment if you actually want these files maintained)
+atomic_json_write(secondary_out, results)
+print("WROTE:", secondary_out)
 
-with open(output_path, "w", encoding="utf-8") as f:
-    json.dump(results, f, indent=2)
-
-print(f"\nExported: {output_path}")
-
-
-
-import os, json, tempfile
-
-out_dir = os.path.join(os.path.dirname(__file__), "..", "site", "output_goog_nflx_week05")
-out_dir = os.path.abspath(out_dir)
-os.makedirs(out_dir, exist_ok=True)
-
-final_path = os.path.join(out_dir, "results.json")
-tmp_path = final_path + ".tmp"
-
-with open(tmp_path, "w", encoding="utf-8") as f:
-    json.dump(results, f, indent=2)
-    f.flush()
-    os.fsync(f.fileno())
-
-os.replace(tmp_path, final_path)  # atomic on Windows
-print("WROTE:", final_path)
+atomic_json_write(debug_out, results)
+print("WROTE:", debug_out)
