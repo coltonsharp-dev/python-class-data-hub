@@ -1,0 +1,231 @@
+{
+  "datasets": {
+    "GOOG": {
+      "columns": [
+        "Date",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume"
+      ],
+      "preview": [
+        {
+          "Date": "2004-08-19",
+          "Open": 2.490664,
+          "High": 2.591785,
+          "Low": 2.390042,
+          "Close": 2.499133,
+          "Adj Close": 2.499133,
+          "Volume": 897427216
+        },
+        {
+          "Date": "2004-08-20",
+          "Open": 2.51582,
+          "High": 2.716817,
+          "Low": 2.503118,
+          "Close": 2.697639,
+          "Adj Close": 2.697639,
+          "Volume": 458857488
+        },
+        {
+          "Date": "2004-08-23",
+          "Open": 2.758411,
+          "High": 2.826406,
+          "Low": 2.71607,
+          "Close": 2.724787,
+          "Adj Close": 2.724787,
+          "Volume": 366857939
+        },
+        {
+          "Date": "2004-08-24",
+          "Open": 2.770615,
+          "High": 2.779581,
+          "Low": 2.579581,
+          "Close": 2.61196,
+          "Adj Close": 2.61196,
+          "Volume": 306396159
+        },
+        {
+          "Date": "2004-08-25",
+          "Open": 2.614201,
+          "High": 2.689918,
+          "Low": 2.587302,
+          "Close": 2.640104,
+          "Adj Close": 2.640104,
+          "Volume": 184645512
+        }
+      ]
+    },
+    "NFLX": {
+      "columns": [
+        "Date",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Adj Close",
+        "Volume"
+      ],
+      "preview": [
+        {
+          "Date": "2002-05-23",
+          "Open": 1.156429,
+          "High": 1.242857,
+          "Low": 1.145714,
+          "Close": 1.196429,
+          "Adj Close": 1.196429,
+          "Volume": 104790000
+        },
+        {
+          "Date": "2002-05-24",
+          "Open": 1.214286,
+          "High": 1.225,
+          "Low": 1.197143,
+          "Close": 1.21,
+          "Adj Close": 1.21,
+          "Volume": 11104800
+        },
+        {
+          "Date": "2002-05-28",
+          "Open": 1.213571,
+          "High": 1.232143,
+          "Low": 1.157143,
+          "Close": 1.157143,
+          "Adj Close": 1.157143,
+          "Volume": 6609400
+        },
+        {
+          "Date": "2002-05-29",
+          "Open": 1.164286,
+          "High": 1.164286,
+          "Low": 1.085714,
+          "Close": 1.103571,
+          "Adj Close": 1.103571,
+          "Volume": 6757800
+        },
+        {
+          "Date": "2002-05-30",
+          "Open": 1.107857,
+          "High": 1.107857,
+          "Low": 1.071429,
+          "Close": 1.071429,
+          "Adj Close": 1.071429,
+          "Volume": 10154200
+        }
+      ]
+    }
+  },
+  "answers": {
+    "Q2_GOOG_highest_volume_row": [
+      {
+        "Date": "2006-01-20",
+        "Open": 10.926545,
+        "High": 10.95967,
+        "Low": 9.831649,
+        "Close": 9.949208,
+        "Adj Close": 9.949208,
+        "Volume": 1650832619
+      }
+    ],
+    "Q3_GOOG_top5_volume": [
+      {
+        "Date": "2006-01-20",
+        "Open": 10.926545,
+        "High": 10.95967,
+        "Low": 9.831649,
+        "Close": 9.949208,
+        "Adj Close": 9.949208,
+        "Volume": 1650832619
+      },
+      {
+        "Date": "2006-02-28",
+        "Open": 9.793292,
+        "High": 9.901387,
+        "Low": 8.431148,
+        "Close": 9.031647,
+        "Adj Close": 9.031647,
+        "Volume": 1583416872
+      },
+      {
+        "Date": "2005-02-14",
+        "Open": 4.55418,
+        "High": 4.808975,
+        "Low": 4.508103,
+        "Close": 4.806733,
+        "Adj Close": 4.806733,
+        "Volume": 1548269624
+      },
+      {
+        "Date": "2004-10-22",
+        "Open": 4.247579,
+        "High": 4.48743,
+        "Low": 4.086682,
+        "Close": 4.294653,
+        "Adj Close": 4.294653,
+        "Volume": 1481207196
+      },
+      {
+        "Date": "2006-03-31",
+        "Open": 9.682209,
+        "High": 9.760166,
+        "Low": 9.564898,
+        "Close": 9.713591,
+        "Adj Close": 9.713591,
+        "Volume": 1466331647
+      }
+    ],
+    "Q4_GOOG_biggest_increase": [
+      {
+        "Date": "2022-02-24",
+        "Open": 125.0,
+        "High": 133.037003,
+        "Low": 124.764503,
+        "Close": 132.673492,
+        "Adj Close": 132.673492,
+        "Volume": 43166000,
+        "CloseMinusOpen": 7.67349200000001
+      }
+    ],
+    "Q5_NFLX_highest_volume_row": [
+      {
+        "Date": "2004-10-15",
+        "Open": 1.432857,
+        "High": 1.641429,
+        "Low": 1.422857,
+        "Close": 1.471429,
+        "Adj Close": 1.471429,
+        "Volume": 323414000
+      }
+    ],
+    "Q6_NFLX_worst_week": [
+      {
+        "Date": "2020-07-13",
+        "Open": 567.97998,
+        "High": 575.369995,
+        "Low": 520.960022,
+        "Close": 525.5,
+        "Adj Close": 525.5,
+        "Volume": 18399000,
+        "CloseMinusOpen": -42.479979999999955
+      }
+    ],
+    "Q7_compare_highest_volume": {
+      "goog_max_vol": 1650832619.0,
+      "nflx_max_vol": 323414000.0,
+      "higher": "GOOG",
+      "difference": 1327418619.0
+    },
+    "Q8_compare_avg_volume": {
+      "goog_avg_vol": 118915217.28962536,
+      "nflx_avg_vol": 15944545.628919218,
+      "higher_avg": "GOOG"
+    },
+    "Q9_compare_volatility": {
+      "goog_mean_abs_change": 0.43796642466035385,
+      "nflx_mean_abs_change": 2.051205091479159,
+      "more_volatile": "NFLX"
+    }
+  }
+}

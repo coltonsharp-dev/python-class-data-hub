@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>ALA Lab Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <h1 class="heading">ALA Data Lab</h1>
+
+  <div class="color-controls" aria-label="Color schemes">
+    <button class="color-btn active" data-scheme="1" type="button">Scheme 1</button>
+    <button class="color-btn" data-scheme="2" type="button">Scheme 2</button>
+    <button class="color-btn" data-scheme="3" type="button">Scheme 3</button>
+    <button class="color-btn" data-scheme="4" type="button">Scheme 4</button>
+    <button class="color-btn" data-scheme="5" type="button">Scheme 5</button>
+  </div>
+
+  <button class="toggle-adjuster-btn" id="toggleAdjusterBtn" type="button">Adjust Colors</button>
+
+  <div class="color-adjuster-panel" id="colorAdjusterPanel" role="dialog" aria-modal="true" aria-label="Color Adjuster">
+    <div class="color-adjuster-header">
+      <h3 class="color-adjuster-title">Color Adjuster</h3>
+      <button class="color-adjuster-close" id="closeAdjusterBtn" type="button" aria-label="Close">×</button>
+    </div>
+
+    <div class="color-picker-group">
+      <div class="color-picker-label"><span>Color 1</span></div>
+      <div class="color-picker-wrapper">
+        <input type="color" class="color-picker-input" id="colorPicker1" data-color="1"/>
+        <input type="text" class="color-value-display" id="colorValue1" readonly/>
+        <button class="copy-btn" data-copy="1" type="button">Copy</button>
+      </div>
+    </div>
+
+    <div class="color-picker-group">
+      <div class="color-picker-label"><span>Color 2</span></div>
+      <div class="color-picker-wrapper">
+        <input type="color" class="color-picker-input" id="colorPicker2" data-color="2"/>
+        <input type="text" class="color-value-display" id="colorValue2" readonly/>
+        <button class="copy-btn" data-copy="2" type="button">Copy</button>
+      </div>
+    </div>
+
+    <div class="color-picker-group">
+      <div class="color-picker-label"><span>Color 3</span></div>
+      <div class="color-picker-wrapper">
+        <input type="color" class="color-picker-input" id="colorPicker3" data-color="3"/>
+        <input type="text" class="color-value-display" id="colorValue3" readonly/>
+        <button class="copy-btn" data-copy="3" type="button">Copy</button>
+      </div>
+    </div>
+
+    <div class="color-picker-group">
+      <div class="color-picker-label"><span>Color 4</span></div>
+      <div class="color-picker-wrapper">
+        <input type="color" class="color-picker-input" id="colorPicker4" data-color="4"/>
+        <input type="text" class="color-value-display" id="colorValue4" readonly/>
+        <button class="copy-btn" data-copy="4" type="button">Copy</button>
+      </div>
+    </div>
+
+    <div class="color-picker-group">
+      <div class="color-picker-label"><span>Color 5</span></div>
+      <div class="color-picker-wrapper">
+        <input type="color" class="color-picker-input" id="colorPicker5" data-color="5"/>
+        <input type="text" class="color-value-display" id="colorValue5" readonly/>
+        <button class="copy-btn" data-copy="5" type="button">Copy</button>
+      </div>
+    </div>
+
+    <div class="color-picker-group">
+      <div class="color-picker-label"><span>Color 6</span></div>
+      <div class="color-picker-wrapper">
+        <input type="color" class="color-picker-input" id="colorPicker6" data-color="6"/>
+        <input type="text" class="color-value-display" id="colorValue6" readonly/>
+        <button class="copy-btn" data-copy="6" type="button">Copy</button>
+      </div>
+    </div>
+
+    <div class="color-adjuster-actions">
+      <button class="export-btn" id="exportAllBtn" type="button">Export All Colors</button>
+    </div>
+  </div>
+
+  <!-- Center Folder Trigger (NO Tailwind classes) -->
+  <div class="folder-trigger-wrap">
+    <div class="folder-container" id="resultsFolder" role="button" tabindex="0" aria-label="Open results">
+      <div class="document doc-1"></div>
+      <div class="document doc-2"></div>
+      <div class="document doc-3"></div>
+
+      <div class="folder-card">
+        <div class="folder-card-top">
+          <div class="folder-card-left">
+            <svg xmlns="http://www.w3.org/2000/svg" class="folder-icon" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zm5 2a1 1 0 00-1 1v1a1 1 0 102 0V9a1 1 0 00-1-1z" clip-rule="evenodd"/>
+            </svg>
+            <h2 class="folder-title">Week 05 Output</h2>
+          </div>
+        </div>
+
+        <div class="folder-card-bottom">
+          <p class="file-count" id="folderFileCount">output_goog_nflx_week05/results.json</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="folder-hint">Click to open results</div>
+  </div>
+
+  <!-- Results panel (triggered by the folder) -->
+  <div class="results-panel" id="resultsPanel" role="dialog" aria-modal="true" aria-label="Lab Results">
+    <div class="results-header">
+      <h3 class="results-title">Week 05 Results</h3>
+      <button class="results-close" id="closeResultsBtn" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="results-body">
+      <div class="results-status" id="resultsStatus">Click the folder to load results…</div>
+      <pre class="results-pre" id="resultsPre"></pre>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <a href="#" onclick="return false;">ALA Lab UI</a>
+  </footer>
+
+  <div class="custom-cursor" id="customCursor"></div>
+
+  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="./app.js" defer></script>
+<script src="./script-style.js" defer></script>
+
+</body>
+</html>
